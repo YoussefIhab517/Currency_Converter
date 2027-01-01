@@ -29,6 +29,9 @@ class Ui:
         if value == None:
             return
         rate = self.api.request_rate(src,dest)
+        if rate == None:
+            self.message_warning("an API error occurred try again later.")
+            return
         self.convert(value,rate)
 
     def extract_values(self):
